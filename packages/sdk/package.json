@@ -1,0 +1,38 @@
+{
+  "name": "@katanaswap/sdk",
+  "version": "1.0.0",
+  "description": "Core swap logic with SushiSwap integration and fee injection for Katana network",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "type-check": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@sushiswap/evm": "^0.0.0",
+    "@sushiswap/generic": "^0.0.0",
+    "viem": "^2.0.0",
+    "wagmi": "^2.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0"
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "sushiswap",
+    "katana",
+    "swap",
+    "defi",
+    "ethereum"
+  ],
+  "author": "KatanaSwap",
+  "license": "MIT"
+}
