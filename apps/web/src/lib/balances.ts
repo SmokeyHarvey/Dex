@@ -6,11 +6,11 @@ const base = {
   id: 8453,
   name: 'Base',
   nativeCurrency: { name: 'Ethereum', symbol: 'ETH', decimals: 18 },
-  rpcUrls: { default: { http: ['https://mainnet.base.org'] } },
+  rpcUrls: { default: { http: ['https://base-mainnet.g.alchemy.com/v2/SyOFb3S3_TNhX25e1YzZklZPdVzQO-VO'] } },
 }
 
 // Prefer env RPC to avoid rate limits / instability
-const RPC_URL = process.env.NEXT_PUBLIC_RPC_URL || 'https://mainnet.base.org'
+const RPC_URL = process.env.NEXT_PUBLIC_RPC_URL || 'https://base-mainnet.g.alchemy.com/v2/SyOFb3S3_TNhX25e1YzZklZPdVzQO-VO'
 const publicClient = createPublicClient({
   chain: base,
   transport: http(RPC_URL),
