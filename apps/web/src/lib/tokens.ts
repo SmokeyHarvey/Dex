@@ -60,13 +60,12 @@ export async function getTokenInfo(address: string | 'all') {
   }
 
         try {
-          // Try to fetch from SushiSwap token list API
-          console.log('[Tokens] Fetching from SushiSwap API...')
-          const response = await fetch('https://tokens.sushi.com/v0/8453', {
+          // Use our proxy API route to avoid CORS issues
+          console.log('[Tokens] Fetching from proxy API...')
+          const response = await fetch('/api/tokens?chainId=8453', {
             method: 'GET',
             headers: {
               'Accept': 'application/json',
-              'User-Agent': 'MachaSwap/1.0'
             }
           })
           console.log('[Tokens] SushiSwap API response status:', response.status)
@@ -109,7 +108,7 @@ export async function getTokenInfo(address: string | 'all') {
               if (address === 'all') {
                 return formattedTokens
               }
-              return formattedTokens.find((t) => t.address.toLowerCase() === address.toLowerCase())
+              return formattedTokens.find((t: any) => t.address.toLowerCase() === address.toLowerCase())
             }
           } else {
             console.warn('[Tokens] SushiSwap API returned error:', response.status, response.statusText)
@@ -159,7 +158,7 @@ export async function getValidatedTokens(): Promise<any[]> {
 export async function getTokensWithValidation(): Promise<any[]> {
   const allTokens = await getTokenInfo('all')
   
-  return allTokens.map(token => ({
+  return allTokens.map((token: any) => ({
     ...token,
     validated: false, // Will be set by validation process
     validationError: null
